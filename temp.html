@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Chuyển đổi nhiệt độ</title>
+</head>
+<body>
+    <script>
+        let Temp = function(tempc) {
+            this.tempc = tempc;
+            this.mintemp = -273;
+
+            this.getTemp = function() {
+                return this.tempc;
+            };
+
+            this.toFahren = function() {
+                return (this.tempc * 9) / 5 + 32;
+            };
+
+            this.toKelv = function() {
+                return this.tempc + 273.15;
+            };
+        };
+
+        let input = prompt("Nhập độ C:");
+        let tempc = parseFloat(input);
+
+        if (isNaN(tempc)) {
+            alert("Giá trị nhập không hợp lệ. Vui lòng nhập một số.");
+        } else if (tempc < -273) {
+            alert("Nhiệt độ không nhỏ hơn -273°C");
+        } else {
+            let doC = new Temp(tempc);
+            alert(
+                "Nhiệt độ Fahrenheit: " + doC.toFahren().toFixed(2) +
+                "\nNhiệt độ Kelvin: " + doC.toKelv().toFixed(2)
+            );
+        }
+    </script>
+</body>
+</html>
